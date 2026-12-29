@@ -90,8 +90,8 @@ importers:
         specifier: 2.11.8
         version: 2.11.8
       '@zip.js/zip.js':
-        specifier: 2.4.26
-        version: 2.4.26
+        specifier: 2.29.0
+        version: 2.29.0
       balanced-match:
         specifier: 3.0.1
         version: 3.0.1
@@ -1079,8 +1079,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zip.js/zip.js@2.4.26':
-    resolution: {integrity: sha512-I9HBO3BHIxEMQmltmHM3iqUW6IHqi3gsL9wTSXvHTRpOrA6q2OxtR58EDSaOGjHhDVJ+wIOAxZyKq2x00AVmqw==}
+  '@zip.js/zip.js@2.29.0':
+    resolution: {integrity: sha512-RAgCRMFlqMW7punSG6UsDxlBQePfIlFR6dKLyVUS/TsLT0cO15Zjhl2HRL4g6Ca/580/QCGB4S5mvEsrVX+KHg==}
+    engines: {bun: '>=0.7.0', deno: '>=1.0.0', node: '>=18.0.0'}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -3445,7 +3446,7 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.7.11':
     optional: true
 
-  '@zip.js/zip.js@2.4.26': {}
+  '@zip.js/zip.js@2.29.0': {}
 
   acorn-jsx@5.3.2(acorn@8.16.0):
     dependencies:
