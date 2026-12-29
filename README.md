@@ -323,13 +323,13 @@ You can transfer books and their related data between devices/browsers by import
 
 Following export targets are available:
 
-| Source     | Description                                                                                                                                                                                                                                                                                                                                                                                     |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zip File   | Creates an offline archive of the selected data                                                                                                                                                                                                                                                                                                                                                 |
-| GDrive     | Allows you to upload and download data to your GDrive account.<br/> Requires a google login - the default session is valid for 50 minutes and requires a manual reauthentication/export afterwards if no custom credentials with a client secret are used.<br/>You can revoke the app permissions any time in your [google security settings](https://myaccount.google.com/permissions)         |
-| OneDrive   | Allows you to upload and download data to your OneDrive account.<br/>Requires a microsoft login - the default session is valid for 50 minutes and requires a manual reauthentication/export afterwards if no custom credentials with a client secret are used.<br/>You can revoke the app permissions any time in your [microsoft account privacy settings](https://microsoft.com/consent)<br/> |
-| ttsu-sync-server | Allows you to upload and download data to a self hosted [ttsu-sync-server](https://github.com/Minnowo/ttsu-sync-server) instance.<br/>Authenticates with a long lived API key instead of an OAuth login, so there is no reauthentication timeout                                                                                                                                          |
-| Filesystem | Allows you to store and read data from a configured folder on your hard drive.<br/>You have to grant permissions once per new opened tab.<br/>Only available on desktop chromium browsers - some browser like Brave may need additional flags in the browser settings enabled in order to see/use this option                                                                                   |
+| Source           | Description                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zip File         | Creates an offline archive of the selected data                                                                                                                                                                                                                                                                                                                                                 |
+| GDrive           | Allows you to upload and download data to your GDrive account.<br/> Requires a google login - the default session is valid for 50 minutes and requires a manual reauthentication/export afterwards if no custom credentials with a client secret are used.<br/>You can revoke the app permissions any time in your [google security settings](https://myaccount.google.com/permissions)         |
+| OneDrive         | Allows you to upload and download data to your OneDrive account.<br/>Requires a microsoft login - the default session is valid for 50 minutes and requires a manual reauthentication/export afterwards if no custom credentials with a client secret are used.<br/>You can revoke the app permissions any time in your [microsoft account privacy settings](https://microsoft.com/consent)<br/> |
+| ttsu-sync-server | Allows you to upload and download data to a self hosted [ttsu-sync-server](https://github.com/Minnowo/ttsu-sync-server) instance.<br/>Authenticates with a long lived API key instead of an OAuth login, so there is no reauthentication timeout                                                                                                                                                |
+| Filesystem       | Allows you to store and read data from a configured folder on your hard drive.<br/>You have to grant permissions once per new opened tab.<br/>Only available on desktop chromium browsers - some browser like Brave may need additional flags in the browser settings enabled in order to see/use this option                                                                                   |
 
 To export data select books in the manager and click/tap on the respective icon in the header.
 Besides the export target you can also choose what kind of data you want to export:
@@ -420,7 +420,7 @@ To create such custom credentials follow these steps for the hoster you want to 
 <details>
     <summary>ttsu-sync-server</summary>
 
-ttsu-sync-server is a open source self-hostable server.  See the [ttsu-sync-server](https://github.com/Minnowo/ttsu-sync-server) repo for how to build, configure and run the server itself.
+ttsu-sync-server is a open source self-hostable server. See the [ttsu-sync-server](https://github.com/Minnowo/ttsu-sync-server) repo for how to build, configure and run the server itself.
 
 45. Once the server is running, create a user and generate an API key
 46. Under `Settings` > `Data` click the `+ Add` button to add a new remote data source
@@ -584,22 +584,22 @@ pnpm build
 
 In case you want to use external hoster like GDrive for data import/export follow the steps described in [Storage Sources](#storage-sources)
 
-
 # Dev
 
 1. Have [Node.js](https://nodejs.org/) and [Yarn](https://classic.yarnpkg.com/) installed
+
 ```sh
 git clone <repo-url>
 ```
+
 2. Install the dependencies
+
 ```sh
 yarn
 ```
 
 3. Start the dev server:
+
 ```sh
 yarn dev --host 0.0.0.0
 ```
-
-
-
