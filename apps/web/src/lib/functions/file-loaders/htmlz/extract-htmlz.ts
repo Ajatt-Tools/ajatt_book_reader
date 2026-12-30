@@ -23,7 +23,8 @@ export default async function extract(blob: Blob) {
   if (entries.length) {
     await Promise.all(
       entries.map(async (entry) => {
-        if (entry.getData && !entry.directory) {
+        // HTMLZ archives can include directory entries for image folders.
+        if (!entry.directory) {
           let value: string | Blob;
           switch (entry.filename) {
             case 'index.html':
