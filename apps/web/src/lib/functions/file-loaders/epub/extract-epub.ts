@@ -7,7 +7,7 @@
 import { BlobReader, BlobWriter, TextWriter, ZipReader } from '@zip.js/zip.js';
 import { isOPFType, type EpubContent, type EpubOPFContent } from './types';
 
-import type { Entry } from '@zip.js/zip.js';
+import type { FileEntry } from '@zip.js/zip.js';
 import { XMLParser } from 'fast-xml-parser';
 import initZipSettings from '../utils/init-zip-settings';
 import path from 'path-browserify';
@@ -23,12 +23,15 @@ export default async function extractEpub(blob: Blob) {
   let contentsDirectory = '';
   let contents!: EpubContent | EpubOPFContent;
   if (entries.length) {
-    const fileMap = entries.reduce<Record<string, Entry>>((acc, cur) => {
-      acc[cur.filename] = cur;
+    // Explicit ZIP directories such as META-INF/ have no readable data.
+    const fileMap = entries.reduce<Record<string, FileEntry>>((acc, cur) => {
+      if (!cur.directory) {
+        acc[cur.filename] = cur;
+      }
       return acc;
     }, {});
 
-    const containerXml = await fileMap['META-INF/container.xml'].getData!(new TextWriter());
+    const containerXml = await fileMap['META-INF/container.xml'].getData(new TextWriter());
     const parser = new XMLParser({
       ignoreAttributes: false
     });
@@ -38,7 +41,7 @@ export default async function extractEpub(blob: Blob) {
 
     const contentOpfFilename = rootFile['@_full-path'];
 
-    const contentsXml = await fileMap[contentOpfFilename].getData!(new TextWriter());
+    const contentsXml = await fileMap[contentOpfFilename].getData(new TextWriter());
     result[contentOpfFilename] = contentsXml;
 
     contentsDirectory = path.dirname(contentOpfFilename);
@@ -57,15 +60,12 @@ export default async function extractEpub(blob: Blob) {
           throw new Error(`item ${fileRelativePath} not found`);
         }
 
-        if (entry.getData && !entry.directory) {
-          let value: string | Blob;
-          const mediaType: string = item['@_media-type'];
-          if (mediaType.startsWith('image/')) {
-            value = await entry.getData(new BlobWriter(mediaType));
-          } else {
-            value = await entry.getData(new TextWriter());
-          }
-          result[fileRelativePath] = value;
+        // Keep image bytes intact. The chapter and stylesheet parsers need decoded text.
+        const mediaType: string = item['@_media-type'];
+        if (mediaType.startsWith('image/')) {
+          result[fileRelativePath] = await entry.getData(new BlobWriter(mediaType));
+        } else {
+          result[fileRelativePath] = await entry.getData(new TextWriter());
         }
       })
     );
