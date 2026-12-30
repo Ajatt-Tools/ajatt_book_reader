@@ -490,12 +490,17 @@ export abstract class BaseStorageHandler {
     this.currentLastProgressValue = 0;
     this.currentProgressBase = progressBase;
 
+    // A directory in place of a backup file has no getData method.
+    if (retrievedData.directory) {
+      throw new Error(errorForNoRead);
+    }
+
     const zipData =
       writer instanceof BlobWriter
-        ? await retrievedData.getData?.(writer, {
+        ? await retrievedData.getData(writer, {
             onprogress: (...args) => this.reportFunction(...args)
           })
-        : await retrievedData.getData?.(writer, {
+        : await retrievedData.getData(writer, {
             onprogress: (...args) => this.reportFunction(...args)
           });
 
