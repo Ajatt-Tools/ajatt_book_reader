@@ -1,0 +1,64 @@
+version: 2
+updates:
+  # GitHub Actions
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 20
+    labels:
+      - 'area/dependencies'
+    groups:
+      # group minor/patch updates together
+      # Major updates are intentionally left ungrouped for individual review
+      minor:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  # Dependabot calls the pnpm ecosystem "npm". The root lockfile also covers apps/web.
+  # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 20
+    labels:
+      - 'area/dependencies'
+    groups:
+      npm-minor:
+        patterns:
+          - '*'
+        # Review zip.js separately because 2.5.3 caused a Firefox refresh loop.
+        # https://github.com/ttu-ttu/ebook-reader/commit/63062c46ea8d5dc98a2433297e7fa06750f2f030
+        exclude-patterns:
+          - '@zip.js/zip.js'
+        update-types:
+          - 'minor'
+          - 'patch'
+    ignore:
+      # Keep apps/web on Svelte 4 while allowing fixes for the root tools on Svelte 5.
+      - dependency-name: 'svelte'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@sveltejs/vite-plugin-svelte'
+        versions: ['>=4.0.0']
+      - dependency-name: 'svelte-meta-tags'
+        versions: ['>=4.0.0']
+      # Upstream reverted 5.1.2 in https://github.com/ttu-ttu/ebook-reader/pull/408.
+      - dependency-name: 'svelte-gestures'
+        versions: ['>=5.1.0']
+
+  # Only nginx is eligible for updates while the Node.js builder stays pinned.
+  - package-ecosystem: 'docker'
+    directory: '/apps/web'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 20
+    labels:
+      - 'area/dependencies'
+    ignore:
+      - dependency-name: 'node'
