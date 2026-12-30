@@ -18,7 +18,7 @@ jobs:
     steps:
       # Note: fucking hell!
       # https://github.com/actions/checkout/issues/125
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -57,7 +57,7 @@ jobs:
       # https://github.com/peter-evans/create-pull-request
       - name: Create pull request if necessary
         if: steps.dopull.outputs.merge_status == 'wants_pr'
-        uses: peter-evans/create-pull-request@b4733b9419fd47bbfa1807b15627e17cd70b5b22
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77
         with:
           token: ${{ secrets.PRIVATE_REPO_TOKEN || secrets.GITHUB_TOKEN }}
           title: 'Pull from upstream.'
@@ -68,7 +68,7 @@ jobs:
 
       - name: Dispatch Deploy
         if: steps.dopull.outputs.merge_status == 'wants_dispatch'
-        uses: aurelien-baudet/workflow-dispatch@3133c5d135c7dbe4be4f9793872b6ef331b53bc7 # pin@v2
+        uses: aurelien-baudet/workflow-dispatch@3133c5d135c7dbe4be4f9793872b6ef331b53bc7 # v4.0.0
         with:
           workflow: Deploy # match workflow name (not filename)
           token: ${{ secrets.GITHUB_TOKEN }}
